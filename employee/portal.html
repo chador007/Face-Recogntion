@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance - AttendanceAI</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar employee-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <span class="logo-text">AttendanceAI</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Menu</span>
+                    <ul class="nav-list">
+                        <li class="nav-item active">
+                            <a href="portal.html" class="nav-link">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#attendance" class="nav-link">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>My Attendance</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#profile" class="nav-link">
+                                <i class="fas fa-user"></i>
+                                <span>My Profile</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Quick Actions</span>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="../attendance/face-scan.html" class="nav-link">
+                                <i class="fas fa-camera"></i>
+                                <span>Quick Check-in</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff" alt="John">
+                        <span class="status-dot online"></span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">John Doe</span>
+                        <span class="user-role">Software Engineer</span>
+                    </div>
+                    <a href="../index.html" class="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="page-title">
+                        <h1>Welcome, John! 👋</h1>
+                        <p class="breadcrumb">Here's your attendance overview</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="date-display">
+                        <i class="fas fa-calendar"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Today's Status Card -->
+                <div class="today-status-card">
+                    <div class="status-header">
+                        <h3>Today's Status</h3>
+                        <span class="status-badge present">Present</span>
+                    </div>
+                    <div class="status-times">
+                        <div class="time-block check-in">
+                            <div class="time-icon">
+                                <i class="fas fa-sign-in-alt"></i>
+                            </div>
+                            <div class="time-info">
+                                <span class="time-label">Check In</span>
+                                <span class="time-value">09:02 AM</span>
+                                <span class="time-status on-time">On Time</span>
+                            </div>
+                        </div>
+                        <div class="time-divider">
+                            <div class="working-hours">
+                                <i class="fas fa-clock"></i>
+                                <span>8h 15m</span>
+                            </div>
+                        </div>
+                        <div class="time-block check-out">
+                            <div class="time-icon">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </div>
+                            <div class="time-info">
+                                <span class="time-label">Check Out</span>
+                                <span class="time-value" id="checkoutTime">--:--</span>
+                                <span class="time-status pending">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Stats -->
+                <div class="stats-grid employee-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value">18</span>
+                            <span class="stat-label">Days Present</span>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 90%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #ef4444, #f87171);">
+                            <i class="fas fa-calendar-times"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value">2</span>
+                            <span class="stat-label">Days Absent</span>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="progress-bar absent" style="width: 10%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value">3</span>
+                            <span class="stat-label">Late Arrivals</span>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="progress-bar late" style="width: 15%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value">156h</span>
+                            <span class="stat-label">Total Hours</span>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts and Calendar -->
+                <div class="charts-row employee-charts">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>This Week's Hours</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="weeklyHoursChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card calendar-card">
+                        <div class="card-header">
+                            <h3>Attendance Calendar</h3>
+                            <div class="month-nav">
+                                <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                                <span>January 2024</span>
+                                <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="mini-calendar">
+                            <div class="calendar-header">
+                                <span>Sun</span>
+                                <span>Mon</span>
+                                <span>Tue</span>
+                                <span>Wed</span>
+                                <span>Thu</span>
+                                <span>Fri</span>
+                                <span>Sat</span>
+                            </div>
+                            <div class="calendar-grid">
+                                <span class="day other-month">31</span>
+                                <span class="day present">1</span>
+                                <span class="day present">2</span>
+                                <span class="day present">3</span>
+                                <span class="day present">4</span>
+                                <span class="day present">5</span>
+                                <span class="day weekend">6</span>
+                                <span class="day weekend">7</span>
+                                <span class="day present">8</span>
+                                <span class="day present late">9</span>
+                                <span class="day absent">10</span>
+                                <span class="day present">11</span>
+                                <span class="day present">12</span>
+                                <span class="day weekend">13</span>
+                                <span class="day weekend">14</span>
+                                <span class="day today present">15</span>
+                                <span class="day">16</span>
+                                <span class="day">17</span>
+                                <span class="day">18</span>
+                                <span class="day">19</span>
+                                <span class="day weekend">20</span>
+                                <span class="day weekend">21</span>
+                                <span class="day">22</span>
+                                <span class="day">23</span>
+                                <span class="day">24</span>
+                                <span class="day">25</span>
+                                <span class="day">26</span>
+                                <span class="day weekend">27</span>
+                                <span class="day weekend">28</span>
+                                <span class="day">29</span>
+                                <span class="day">30</span>
+                                <span class="day">31</span>
+                                <span class="day other-month">1</span>
+                                <span class="day other-month">2</span>
+                                <span class="day other-month">3</span>
+                            </div>
+                            <div class="calendar-legend">
+                                <span><i class="dot present"></i> Present</span>
+                                <span><i class="dot absent"></i> Absent</span>
+                                <span><i class="dot late"></i> Late</span>
+                                <span><i class="dot weekend"></i> Weekend</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Attendance -->
+                <div class="table-card">
+                    <div class="card-header">
+                        <h3>Recent Attendance</h3>
+                        <button class="btn btn-secondary btn-sm">
+                            <i class="fas fa-download"></i> Download Report
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Working Hours</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="date-cell">
+                                            <span class="day-name">Mon</span>
+                                            <span class="date">Jan 15, 2024</span>
+                                        </div>
+                                    </td>
+                                    <td>09:02 AM</td>
+                                    <td>--:--</td>
+                                    <td>In Progress</td>
+                                    <td><span class="status-badge on-time">On Time</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="date-cell">
+                                            <span class="day-name">Fri</span>
+                                            <span class="date">Jan 12, 2024</span>
+                                        </div>
+                                    </td>
+                                    <td>08:55 AM</td>
+                                    <td>06:30 PM</td>
+                                    <td>9h 35m</td>
+                                    <td><span class="status-badge early">Early</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="date-cell">
+                                            <span class="day-name">Thu</span>
+                                            <span class="date">Jan 11, 2024</span>
+                                        </div>
+                                    </td>
+                                    <td>09:00 AM</td>
+                                    <td>06:15 PM</td>
+                                    <td>9h 15m</td>
+                                    <td><span class="status-badge on-time">On Time</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="date-cell">
+                                            <span class="day-name">Wed</span>
+                                            <span class="date">Jan 10, 2024</span>
+                                        </div>
+                                    </td>
+                                    <td>--:--</td>
+                                    <td>--:--</td>
+                                    <td>--</td>
+                                    <td><span class="status-badge absent">Absent</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="date-cell">
+                                            <span class="day-name">Tue</span>
+                                            <span class="date">Jan 9, 2024</span>
+                                        </div>
+                                    </td>
+                                    <td>09:25 AM</td>
+                                    <td>06:00 PM</td>
+                                    <td>8h 35m</td>
+                                    <td><span class="status-badge late">Late</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Update current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+
+        // Weekly Hours Chart
+        const ctx = document.getElementById('weeklyHoursChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+                datasets: [{
+                    label: 'Hours Worked',
+                    data: [9.5, 8.5, 0, 9.25, 9.6],
+                    backgroundColor: [
+                        'rgba(99, 102, 241, 0.8)',
+                        'rgba(245, 158, 11, 0.8)',
+                        'rgba(239, 68, 68, 0.8)',
+                        'rgba(99, 102, 241, 0.8)',
+                        'rgba(99, 102, 241, 0.8)'
+                    ],
+                    borderRadius: 8,
+                    borderSkipped: false,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 12,
+                        grid: { color: 'rgba(0,0,0,0.05)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

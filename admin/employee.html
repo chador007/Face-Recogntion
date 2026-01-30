@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management - AttendanceAI</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar (Same as dashboard) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <span class="logo-text">AttendanceAI</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main Menu</span>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <i class="fas fa-th-large"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="employees.html" class="nav-link">
+                                <i class="fas fa-users"></i>
+                                <span>Employees</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="add-employee.html" class="nav-link">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Add Employee</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="attendance.html" class="nav-link">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Attendance</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Recognition</span>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="../attendance/face-scan.html" class="nav-link">
+                                <i class="fas fa-camera"></i>
+                                <span>Face Scanner</span>
+                                <span class="badge badge-success">Live</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff" alt="Admin">
+                        <span class="status-dot online"></span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Admin User</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                    <button class="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="page-title">
+                        <h1>Employee Management</h1>
+                        <p class="breadcrumb">Manage all employees in your organization</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <a href="add-employee.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Add Employee
+                    </a>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Filters Section -->
+                <div class="filters-card">
+                    <div class="filters-row">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchEmployee" placeholder="Search by name, email, or department...">
+                        </div>
+                        <div class="filter-group">
+                            <select id="departmentFilter" class="filter-select">
+                                <option value="">All Departments</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="sales">Sales</option>
+                                <option value="hr">Human Resources</option>
+                                <option value="finance">Finance</option>
+                                <option value="operations">Operations</option>
+                            </select>
+                            <select id="statusFilter" class="filter-select">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                            <button class="btn btn-secondary" id="exportBtn">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employee Grid View -->
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid">
+                        <i class="fas fa-th-large"></i>
+                    </button>
+                    <button class="view-btn" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+
+                <!-- Grid View -->
+                <div class="employees-grid" id="employeesGrid">
+                    <!-- Employee Card 1 -->
+                    <div class="employee-card">
+                        <div class="card-actions-dropdown">
+                            <button class="dropdown-trigger">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                                <a href="#" class="dropdown-item"><i class="fas fa-eye"></i> View Details</a>
+                                <a href="#" class="dropdown-item"><i class="fas fa-edit"></i> Edit</a>
+                                <a href="#" class="dropdown-item"><i class="fas fa-camera"></i> Update Face</a>
+                                <a href="#" class="dropdown-item text-danger"><i class="fas fa-trash"></i> Delete</a>
+                            </div>
+                        </div>
+                        <div class="employee-avatar">
+                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff&size=120" alt="John Doe">
+                            <span class="face-verified" title="Face Registered">
+                                <i class="fas fa-check-circle"></i>
+                            </span>
+                        </div>
+                        <div class="employee-info">
+                            <h4>John Doe</h4>
+                            <p class="role">Senior Developer</p>
+                            <p class="department"><i class="fas fa-building"></i> Engineering</p>
+                        </div>
+                        <div class="employee-meta">
+                            <div class="meta-item">
+                                <span class="label">Employee ID</span>
+                                <span class="value">EMP001</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="label">Status</span>
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="employee-contact">
+                            <a href="mailto:john@company.com" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="tel:+1234567890" title="Phone">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Employee Card 2 -->
+                    <div class="employee-card">
+                        <div class="card-actions-dropdown">
+                            <button class="dropdown-trigger">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                                <a href="#" class="dropdown-item"><i class="fas fa-eye"></i> View Details</a>
+                                <a href="#" class="dropdown-item"><i class="fas fa-edit"></i> Edit</a>
+                                <a href="#" class="dropdown-item"><i class="fas fa-camera"></i> Update Face</a>
+                                <a href="#" class="dropdown-item text-danger"><i class="fas fa-trash"></i> Delete</a>
+                            </div>
+                        </div>
+                        <div class="employee-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Sarah+Wilson&background=10b981&color=fff&size=120" alt="Sarah Wilson">
+                            <span class="face-verified" title="Face Registered">
+                                <i class="fas fa-check-circle"></i>
+                            </span>
+                        </div>
+                        <div class="employee-info">
+                            <h4>Sarah Wilson</h4>
+                            <p class="role">Marketing Manager</p>
+                            <p class="department"><i class="fas fa-building"></i> Marketing</p>
+                        </div>
+                        <div class="employee-meta">
+                            <div class="meta-item">
+                                <span class="label">Employee ID</span>
+                                <span class="value">EMP002</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="label">Status</span>
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="employee-contact">
+                            <a href="mailto:sarah@company.com" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="tel:+1234567890" title="Phone">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Employee Card 3 -->
+                    <div class="employee-card">
+                        <div class="card-actions-dropdown">
+                            <button class="dropdown-trigger">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                                <a href="#" class="dropdown-item"><i class="fas fa-eye"></i> View Details</a>
+                                <a href="#" class="dropdown-item"><i class="fas fa-edit"></i> Edit</a>
+                                <a href="#" class="dropdown-item"><i class="fas fa-camera"></i> Update Face</a>
+                                <a href="#" class="dropdown-item text-danger"><i class="fas fa-trash"></i> Delete</a>
+                            </div>
+                        </div>
+                        <div class="employee-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Mike+Brown&background=f59e0b&color=fff&size=120" alt="Mike Brown">
+                            <span class="face-pending" title="Face Not Registered">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </span>
+                        </div>
+                        <div class="employee-info">
+                            <h4>Mike Brown</h4>
+                            <p class="role">Sales Executive</p>
+                            <p class="department"><i class="fas fa-building"></i> Sales</p>
+                        </div>
+                        <div class="employee-meta">
+                            <div class="meta-item">
+                                <span class="label">Employee ID</span>
+                                <span class="value">EMP003</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="label">Status</span>
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="employee-contact">
+                            <a href="mailto:mike@company.com" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="tel:+1234567890" title="Phone">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Employee Card 4 -->
+                    <div class="employee-card">
+                        <div class="card-actions-dropdown">
+                            <button class="dropdown-trigger">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                                <a href="#" class="dropdown-item"><i class="fas fa-eye"></i> View Details</a>
+                                <a href="#" class="dropdown-item"><i class="fas fa-edit"></i> Edit</a>
+                                <a href="#" class="dropdown-item"><i class="fas fa-camera"></i> Update Face</a>
+                                <a href="#" class="dropdown-item text-danger"><i class="fas fa-trash"></i> Delete</a>
+                            </div>
+                        </div>
+                        <div class="employee-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Emily+Chen&background=8b5cf6&color=fff&size=120" alt="Emily Chen">
+                            <span class="face-verified" title="Face Registered">
+                                <i class="fas fa-check-circle"></i>
+                            </span>
+                        </div>
+                        <div class="employee-info">
+                            <h4>Emily Chen</h4>
+                            <p class="role">HR Specialist</p>
+                            <p class="department"><i class="fas fa-building"></i> Human Resources</p>
+                        </div>
+                        <div class="employee-meta">
+                            <div class="meta-item">
+                                <span class="label">Employee ID</span>
+                                <span class="value">EMP004</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="label">Status</span>
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="employee-contact">
+                            <a href="mailto:emily@company.com" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="tel:+1234567890" title="Phone">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Employee Card 5 -->
+                    <div class="employee-card">
+                        <div class="card-actions-dropdown">
+                            <button class="dropdown-trigger">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                                <a href="#" class="dropdown-item"><i class="fas fa-eye"></i> View Details</a>
+                                <a href="#" class="dropdown-item"><i class="fas fa-edit"></i> Edit</a>
+                                <a href="#" class="dropdown-item"><i class="fas fa-camera"></i> Update Face</a>
+                                <a href="#" class="dropdown-item text-danger"><i class="fas fa-trash"></i> Delete</a>
+                            </div>
+                        </div>
+                        <div class="employee-avatar">
+                            <img src="https://ui-avatars.com/api/?name=David+Lee&background=ef4444&color=fff&size=120" alt="David Lee">
+                            <span class="face-verified" title="Face Registered">
+                                <i class="fas fa-check-circle"></i>
+                            </span>
+                        </div>
+                        <div class="employee-info">
+                            <h4>David Lee</h4>
+                            <p class="role">Financial Analyst</p>
+                            <p class="department"><i class="fas fa-building"></i> Finance</p>
+                        </div>
+                        <div class="employee-meta">
+                            <div class="meta-item">
+                                <span class="label">Employee ID</span>
+                                <span class="value">EMP005</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="label">Status</span>
+                                <span class="status-badge inactive">Inactive</span>
+                            </div>
+                        </div>
+                        <div class="employee-contact">
+                            <a href="mailto:david@company.com" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="tel:+1234567890" title="Phone">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Employee Card 6 -->
+                    <div class="employee-card">
+                        <div class="card-actions-dropdown">
+                            <button class="dropdown-trigger">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                                <a href="#" class="dropdown-item"><i class="fas fa-eye"></i> View Details</a>
+                                <a href="#" class="dropdown-item"><i class="fas fa-edit"></i> Edit</a>
+                                <a href="#" class="dropdown-item"><i class="fas fa-camera"></i> Update Face</a>
+                                <a href="#" class="dropdown-item text-danger"><i class="fas fa-trash"></i> Delete</a>
+                            </div>
+                        </div>
+                        <div class="employee-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Jessica+Taylor&background=06b6d4&color=fff&size=120" alt="Jessica Taylor">
+                            <span class="face-verified" title="Face Registered">
+                                <i class="fas fa-check-circle"></i>
+                            </span>
+                        </div>
+                        <div class="employee-info">
+                            <h4>Jessica Taylor</h4>
+                            <p class="role">Operations Manager</p>
+                            <p class="department"><i class="fas fa-building"></i> Operations</p>
+                        </div>
+                        <div class="employee-meta">
+                            <div class="meta-item">
+                                <span class="label">Employee ID</span>
+                                <span class="value">EMP006</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="label">Status</span>
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="employee-contact">
+                            <a href="mailto:jessica@company.com" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="tel:+1234567890" title="Phone">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container">
+                    <div class="pagination-info">
+                        Showing 1-6 of 156 employees
+                    </div>
+                    <div class="pagination">
+                        <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <span class="page-dots">...</span>
+                        <button class="page-btn">26</button>
+                        <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/employees.js"></script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Employee - AttendanceAI</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <span class="logo-text">AttendanceAI</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main Menu</span>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <i class="fas fa-th-large"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="employees.html" class="nav-link">
+                                <i class="fas fa-users"></i>
+                                <span>Employees</span>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="add-employee.html" class="nav-link">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Add Employee</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="attendance.html" class="nav-link">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Attendance</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff" alt="Admin">
+                        <span class="status-dot online"></span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Admin User</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                    <button class="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="page-title">
+                        <h1>Add New Employee</h1>
+                        <p class="breadcrumb">Register a new employee with face recognition</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Progress Steps -->
+                <div class="progress-steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span class="step-label">Personal Info</span>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span class="step-label">Employment Details</span>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <span class="step-label">Face Registration</span>
+                    </div>
+                </div>
+
+                <form id="addEmployeeForm" class="multi-step-form">
+                    <!-- Step 1: Personal Information -->
+                    <div class="form-step active" data-step="1">
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <div class="form-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h3>Personal Information</h3>
+                                    <p>Enter the basic details of the employee</p>
+                                </div>
+                            </div>
+                            <div class="form-card-body">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name <span class="required">*</span></label>
+                                        <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name <span class="required">*</span></label>
+                                        <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email">Email Address <span class="required">*</span></label>
+                                        <input type="email" id="email" name="email" placeholder="john.doe@company.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number <span class="required">*</span></label>
+                                        <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="dob">Date of Birth</label>
+                                        <input type="date" id="dob" name="dob">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="gender">Gender</label>
+                                        <select id="gender" name="gender">
+                                            <option value="">Select Gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="address">Address</label>
+                                    <textarea id="address" name="address" rows="3" placeholder="Enter full address"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-card-footer">
+                                <button type="button" class="btn btn-secondary" disabled>Previous</button>
+                                <button type="button" class="btn btn-primary next-step">
+                                    Next Step <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Employment Details -->
+                    <div class="form-step" data-step="2">
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <div class="form-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <div>
+                                    <h3>Employment Details</h3>
+                                    <p>Enter the work-related information</p>
+                                </div>
+                            </div>
+                            <div class="form-card-body">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="employeeId">Employee ID <span class="required">*</span></label>
+                                        <input type="text" id="employeeId" name="employeeId" placeholder="EMP001" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="department">Department <span class="required">*</span></label>
+                                        <select id="department" name="department" required>
+                                            <option value="">Select Department</option>
+                                            <option value="engineering">Engineering</option>
+                                            <option value="marketing">Marketing</option>
+                                            <option value="sales">Sales</option>
+                                            <option value="hr">Human Resources</option>
+                                            <option value="finance">Finance</option>
+                                            <option value="operations">Operations</option>
+                                            <option value="design">Design</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="designation">Designation <span class="required">*</span></label>
+                                        <input type="text" id="designation" name="designation" placeholder="Software Engineer" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="joiningDate">Joining Date <span class="required">*</span></label>
+                                        <input type="date" id="joiningDate" name="joiningDate" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="workShift">Work Shift</label>
+                                        <select id="workShift" name="workShift">
+                                            <option value="morning">Morning (9 AM - 6 PM)</option>
+                                            <option value="evening">Evening (2 PM - 11 PM)</option>
+                                            <option value="night">Night (10 PM - 7 AM)</option>
+                                            <option value="flexible">Flexible</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="employmentType">Employment Type</label>
+                                        <select id="employmentType" name="employmentType">
+                                            <option value="fulltime">Full Time</option>
+                                            <option value="parttime">Part Time</option>
+                                            <option value="contract">Contract</option>
+                                            <option value="intern">Intern</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="manager">Reporting Manager</label>
+                                        <select id="manager" name="manager">
+                                            <option value="">Select Manager</option>
+                                            <option value="1">John Smith - Engineering Lead</option>
+                                            <option value="2">Sarah Wilson - Marketing Head</option>
+                                            <option value="3">Mike Johnson - Sales Director</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="workLocation">Work Location</label>
+                                        <select id="workLocation" name="workLocation">
+                                            <option value="hq">Headquarters</option>
+                                            <option value="branch1">Branch Office 1</option>
+                                            <option value="branch2">Branch Office 2</option>
+                                            <option value="remote">Remote</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-card-footer">
+                                <button type="button" class="btn btn-secondary prev-step">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button type="button" class="btn btn-primary next-step">
+                                    Next Step <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Face Registration -->
+                    <div class="form-step" data-step="3">
+                        <div class="form-card face-registration-card">
+                            <div class="form-card-header">
+                                <div class="form-icon">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <div>
+                                    <h3>Face Registration</h3>
+                                    <p>Capture 3 photos from different angles for accurate recognition</p>
+                                </div>
+                            </div>
+                            <div class="form-card-body">
+                                <div class="face-capture-container">
+                                    <!-- Camera Preview -->
+                                    <div class="camera-section">
+                                        <div class="camera-wrapper">
+                                            <video id="cameraPreview" autoplay playsinline></video>
+                                            <div class="camera-overlay">
+                                                <div class="face-guide">
+                                                    <svg viewBox="0 0 200 200">
+                                                        <ellipse cx="100" cy="90" rx="60" ry="75" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5,5"/>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                            <canvas id="captureCanvas" style="display: none;"></canvas>
+                                        </div>
+                                        <div class="camera-controls">
+                                            <button type="button" id="startCamera" class="btn btn-primary">
+                                                <i class="fas fa-video"></i> Start Camera
+                                            </button>
+                                            <button type="button" id="captureBtn" class="btn btn-success" disabled>
+                                                <i class="fas fa-camera"></i> Capture Photo
+                                            </button>
+                                        </div>
+                                        <div class="capture-instructions">
+                                            <div class="instruction-item" id="instruction1">
+                                                <span class="step-badge">1</span>
+                                                <span>Look straight at the camera</span>
+                                            </div>
+                                            <div class="instruction-item" id="instruction2">
+                                                <span class="step-badge">2</span>
+                                                <span>Turn your head slightly left</span>
+                                            </div>
+                                            <div class="instruction-item" id="instruction3">
+                                                <span class="step-badge">3</span>
+                                                <span>Turn your head slightly right</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Captured Photos -->
+                                    <div class="captured-photos">
+                                        <h4>Captured Photos <span id="captureCount">(0/3)</span></h4>
+                                        <div class="photos-grid">
+                                            <div class="photo-slot" id="photo1">
+                                                <div class="photo-placeholder">
+                                                    <i class="fas fa-user"></i>
+                                                    <span>Front View</span>
+                                                </div>
+                                            </div>
+                                            <div class="photo-slot" id="photo2">
+                                                <div class="photo-placeholder">
+                                                    <i class="fas fa-user rotate-left"></i>
+                                                    <span>Left View</span>
+                                                </div>
+                                            </div>
+                                            <div class="photo-slot" id="photo3">
+                                                <div class="photo-placeholder">
+                                                    <i class="fas fa-user rotate-right"></i>
+                                                    <span>Right View</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="button" id="resetPhotos" class="btn btn-outline btn-sm">
+                                            <i class="fas fa-redo"></i> Reset All Photos
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Alternative Upload Option -->
+                                <div class="upload-alternative">
+                                    <div class="divider-text">
+                                        <span>or upload photos</span>
+                                    </div>
+                                    <div class="upload-zone" id="uploadZone">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Drag & drop photos here or <span class="browse-link">browse</span></p>
+                                        <input type="file" id="photoUpload" accept="image/*" multiple hidden>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-card-footer">
+                                <button type="button" class="btn btn-secondary prev-step">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button type="submit" class="btn btn-success" id="submitBtn" disabled>
+                                    <i class="fas fa-check"></i> Register Employee
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content success-modal">
+            <div class="success-animation">
+                <div class="checkmark-circle">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+            <h2>Employee Registered Successfully!</h2>
+            <p>The employee has been added to the system with face recognition data.</p>
+            <div class="modal-actions">
+                <a href="employees.html" class="btn btn-primary">View Employees</a>
+                <button class="btn btn-secondary" onclick="location.reload()">Add Another</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/face-capture.js"></script>
+</body>
+</html>

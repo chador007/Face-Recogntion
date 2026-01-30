@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Records - AttendanceAI</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <span class="logo-text">AttendanceAI</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main Menu</span>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <i class="fas fa-th-large"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="employees.html" class="nav-link">
+                                <i class="fas fa-users"></i>
+                                <span>Employees</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="add-employee.html" class="nav-link">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Add Employee</span>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="attendance.html" class="nav-link">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Attendance</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff" alt="Admin">
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Admin User</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="page-title">
+                        <h1>Attendance Records</h1>
+                        <p class="breadcrumb">View and manage attendance records</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-primary" id="exportReport">
+                        <i class="fas fa-download"></i>
+                        Export Report
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Quick Stats -->
+                <div class="quick-stats-row">
+                    <div class="quick-stat">
+                        <div class="stat-icon-small" style="background: #10b981;">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div>
+                            <span class="stat-number">142</span>
+                            <span class="stat-text">Present Today</span>
+                        </div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="stat-icon-small" style="background: #ef4444;">
+                            <i class="fas fa-user-xmark"></i>
+                        </div>
+                        <div>
+                            <span class="stat-number">14</span>
+                            <span class="stat-text">Absent Today</span>
+                        </div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="stat-icon-small" style="background: #f59e0b;">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                        <div>
+                            <span class="stat-number">8</span>
+                            <span class="stat-text">Late Arrivals</span>
+                        </div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="stat-icon-small" style="background: #8b5cf6;">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </div>
+                        <div>
+                            <span class="stat-number">45</span>
+                            <span class="stat-text">Early Checkouts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-card">
+                    <div class="filters-row">
+                        <div class="filter-group">
+                            <div class="date-range-picker">
+                                <label>Date Range</label>
+                                <div class="date-inputs">
+                                    <input type="date" id="startDate" value="2024-01-15">
+                                    <span class="date-separator">to</span>
+                                    <input type="date" id="endDate" value="2024-01-15">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <select id="departmentFilter" class="filter-select">
+                                <option value="">All Departments</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="sales">Sales</option>
+                                <option value="hr">Human Resources</option>
+                            </select>
+                            <select id="statusFilter" class="filter-select">
+                                <option value="">All Status</option>
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                                <option value="late">Late</option>
+                                <option value="early">Early Leave</option>
+                            </select>
+                            <div class="search-box small">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search employee...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Table -->
+                <div class="table-card full-width">
+                    <div class="table-responsive">
+                        <table class="data-table attendance-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Date</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Working Hours</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff" alt="">
+                                            <div>
+                                                <span class="name">John Doe</span>
+                                                <span class="dept">Engineering</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Jan 15, 2024</td>
+                                    <td>
+                                        <div class="time-cell">
+                                            <span class="time">09:02 AM</span>
+                                            <span class="verified"><i class="fas fa-face-smile"></i> Face</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="time-cell">
+                                            <span class="time">06:15 PM</span>
+                                            <span class="verified"><i class="fas fa-face-smile"></i> Face</span>
+                                        </div>
+                                    </td>
+                                    <td>9h 13m</td>
+                                    <td><span class="status-badge on-time">On Time</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="action-btn" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <img src="https://ui-avatars.com/api/?name=Sarah+Wilson&background=10b981&color=fff" alt="">
+                                            <div>
+                                                <span class="name">Sarah Wilson</span>
+                                                <span class="dept">Marketing</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Jan 15, 2024</td>
+                                    <td>
+                                        <div class="time-cell">
+                                            <span class="time">08:45 AM</span>
+                                            <span class="verified"><i class="fas fa-face-smile"></i> Face</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="time-cell">
+                                            <span class="time">05:30 PM</span>
+                                            <span class="verified"><i class="fas fa-face-smile"></i> Face</span>
+                                        </div>
+                                    </td>
+                                    <td>8h 45m</td>
+                                    <td><span class="status-badge early">Early</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="action-btn" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <img src="https://ui-avatars.com/api/?name=Mike+Brown&background=f59e0b&color=fff" alt="">
+                                            <div>
+                                                <span class="name">Mike Brown</span>
+                                                <span class="dept">Sales</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Jan 15, 2024</td>
+                                    <td>
+                                        <div class="time-cell">
+                                            <span class="time">09:32 AM</span>
+                                            <span class="verified"><i class="fas fa-face-smile"></i> Face</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="time-cell">
+                                            <span class="time">06:00 PM</span>
+                                            <span class="verified"><i class="fas fa-face-smile"></i> Face</span>
+                                        </div>
+                                    </td>
+                                    <td>8h 28m</td>
+                                    <td><span class="status-badge late">Late</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="action-btn" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="absent-row">
+                                    <td>
+                                        <div class="employee-cell">
+                                            <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=ef4444&color=fff" alt="">
+                                            <div>
+                                                <span class="name">Alex Johnson</span>
+                                                <span class="dept">Engineering</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Jan 15, 2024</td>
+                                    <td><span class="no-record">--:--</span></td>
+                                    <td><span class="no-record">--:--</span></td>
+                                    <td><span class="no-record">--</span></td>
+                                    <td><span class="status-badge absent">Absent</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn" title="Mark Present">
+                                                <i class="fas fa-user-check"></i>
+                                            </button>
+                                            <button class="action-btn" title="Add Leave">
+                                                <i class="fas fa-calendar-plus"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <img src="https://ui-avatars.com/api/?name=Emily+Chen&background=8b5cf6&color=fff" alt="">
+                                            <div>
+                                                <span class="name">Emily Chen</span>
+                                                <span class="dept">HR</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Jan 15, 2024</td>
+                                    <td>
+                                        <div class="time-cell">
+                                            <span class="time">08:58 AM</span>
+                                            <span class="verified"><i class="fas fa-face-smile"></i> Face</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="time-cell">
+                                            <span class="time">04:30 PM</span>
+                                            <span class="verified"><i class="fas fa-face-smile"></i> Face</span>
+                                        </div>
+                                    </td>
+                                    <td>7h 32m</td>
+                                    <td><span class="status-badge early-leave">Early Leave</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="action-btn" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="table-footer">
+                        <div class="pagination-info">
+                            Showing 1-5 of 156 records
+                        </div>
+                        <div class="pagination">
+                            <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn">3</button>
+                            <span class="page-dots">...</span>
+                            <button class="page-btn">32</button>
+                            <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

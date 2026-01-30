@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition Check-in - AttendanceAI</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .face-scan-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .scan-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 800px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .scan-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .scan-header .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .scan-header .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .scan-header h1 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .scan-header h2 {
+            color: white;
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .scan-header p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .datetime-display {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .datetime-item {
+            text-align: center;
+            color: white;
+        }
+
+        .datetime-item .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .datetime-item .label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .camera-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .camera-video {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            background: #1e1b4b;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .scan-frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 300px;
+        }
+
+        .scan-frame svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .scan-frame ellipse {
+            fill: none;
+            stroke: #6366f1;
+            stroke-width: 3;
+            stroke-dasharray: 10, 5;
+            animation: rotateDash 20s linear infinite;
+        }
+
+        @keyframes rotateDash {
+            to { stroke-dashoffset: -1000; }
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #6366f1, transparent);
+            animation: scanMove 2s ease-in-out infinite;
+        }
+
+        @keyframes scanMove {
+            0%, 100% { top: 20%; }
+            50% { top: 70%; }
+        }
+
+        .scan-status {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .scan-status.scanning .pulse {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-btn {
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn.check-in {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+        }
+
+        .action-btn.check-out {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .recent-activity {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .recent-activity h3 {
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .activity-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .activity-item .info {
+            flex: 1;
+        }
+
+        .activity-item .name {
+            color: white;
+            font-weight: 500;
+        }
+
+        .activity-item .time {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .activity-item .type {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .activity-item .type.in {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+        }
+
+        .activity-item .type.out {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+        }
+
+        .back-link {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+        }
+
+        /* Success/Error States */
+        .recognition-result {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .recognition-result.show {
+            display: flex;
+        }
+
+        .recognition-result.success .result-icon {
+            color: #10b981;
+        }
+
+        .recognition-result.error .result-icon {
+            color: #ef4444;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-time {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body class="face-scan-page">
+    <a href="../index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        Back to Login
+    </a>
+
+    <div class="scan-container">
+        <div class="scan-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-fingerprint"></i>
+                </div>
+                <h1>AttendanceAI</h1>
+            </div>
+            <h2>Face Recognition Check-in</h2>
+            <p>Stand in front of the camera to mark your attendance</p>
+        </div>
+
+        <div class="datetime-display">
+            <div class="datetime-item">
+                <div class="value" id="currentTime">09:30</div>
+                <div class="label">Current Time</div>
+            </div>
+            <div class="datetime-item">
+                <div class="value" id="currentDate">Mon, Jan 15</div>
+                <div class="label">Today's Date</div>
+            </div>
+        </div>
+
+        <div class="camera-container">
+            <video id="cameraFeed" class="camera-video" autoplay playsinline></video>
+            
+            <div class="camera-overlay">
+                <div class="scan-frame">
+                    <svg viewBox="0 0 200 240">
+                        <ellipse cx="100" cy="120" rx="80" ry="100"/>
+                    </svg>
+                </div>
+                <div class="scan-line"></div>
+            </div>
+
+            <div class="scan-status scanning">
+                <span class="pulse"></span>
+                <span id="statusText">Scanning for faces...</span>
+            </div>
+
+            <!-- Recognition Result Overlay -->
+            <div class="recognition-result" id="recognitionResult">
+                <i class="fas fa-check-circle result-icon"></i>
+                <div class="result-name" id="resultName">John Doe</div>
+                <div class="result-time" id="resultTime">Checked in at 09:30 AM</div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="action-btn check-in" id="checkInBtn">
+                <i class="fas fa-sign-in-alt"></i>
+                Check In
+            </button>
+            <button class="action-btn check-out" id="checkOutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                Check Out
+            </button>
+        </div>
+
+        <div class="recent-activity">
+            <h3><i class="fas fa-history"></i> Recent Activity</h3>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff" alt="">
+                    <div class="info">
+                        <div class="name">John Doe</div>
+                        <div class="time">Just now</div>
+                    </div>
+                    <span class="type in">Check In</span>
+                </div>
+                <div class="activity-item">
+                    <img src="https://ui-avatars.com/api/?name=Sarah+Wilson&background=10b981&color=fff" alt="">
+                    <div class="info">
+                        <div class="name">Sarah Wilson</div>
+                        <div class="time">2 minutes ago</div>
+                    </div>
+                    <span class="type in">Check In</span>
+                </div>
+                <div class="activity-item">
+                    <img src="https://ui-avatars.com/api/?name=Mike+Brown&background=f59e0b&color=fff" alt="">
+                    <div class="info">
+                        <div class="name">Mike Brown</div>
+                        <div class="time">5 minutes ago</div>
+                    </div>
+                    <span class="type out">Check Out</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update time display
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false 
+            });
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', { 
+                weekday: 'short', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // Camera initialization
+        async function initCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        width: 640, 
+                        height: 480,
+                        facingMode: 'user'
+                    } 
+                });
+                document.getElementById('cameraFeed').srcObject = stream;
+            } catch (err) {
+                console.error('Camera error:', err);
+                document.getElementById('statusText').textContent = 'Camera access denied';
+            }
+        }
+        initCamera();
+
+        // Simulate face recognition
+        document.getElementById('checkInBtn').addEventListener('click', function() {
+            const result = document.getElementById('recognitionResult');
+            result.className = 'recognition-result success show';
+            document.getElementById('resultName').textContent = 'John Doe';
+            document.getElementById('resultTime').textContent = 'Checked in at ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            
+            setTimeout(() => {
+                result.classList.remove('show');
+            }, 3000);
+        });
+
+        document.getElementById('checkOutBtn').addEventListener('click', function() {
+            const result = document.getElementById('recognitionResult');
+            result.className = 'recognition-result success show';
+            document.getElementById('resultName').textContent = 'John Doe';
+            document.getElementById('resultTime').textContent = 'Checked out at ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            
+            setTimeout(() => {
+                result.classList.remove('show');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

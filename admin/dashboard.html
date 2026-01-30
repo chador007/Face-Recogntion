@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AttendanceAI</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <span class="logo-text">AttendanceAI</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main Menu</span>
+                    <ul class="nav-list">
+                        <li class="nav-item active">
+                            <a href="dashboard.html" class="nav-link">
+                                <i class="fas fa-th-large"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="employees.html" class="nav-link">
+                                <i class="fas fa-users"></i>
+                                <span>Employees</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="add-employee.html" class="nav-link">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Add Employee</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="attendance.html" class="nav-link">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Attendance</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Recognition</span>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="../attendance/face-scan.html" class="nav-link">
+                                <i class="fas fa-camera"></i>
+                                <span>Face Scanner</span>
+                                <span class="badge badge-success">Live</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Settings</span>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff" alt="Admin">
+                        <span class="status-dot online"></span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Admin User</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                    <button class="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="page-title">
+                        <h1>Dashboard</h1>
+                        <p class="breadcrumb">Welcome back! Here's what's happening today.</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="header-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search employees...">
+                    </div>
+                    <div class="header-actions">
+                        <button class="header-btn notification-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                        <div class="date-display">
+                            <i class="fas fa-calendar"></i>
+                            <span id="currentDate"></span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value" id="totalEmployees">156</span>
+                            <span class="stat-label">Total Employees</span>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+12 this month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value" id="presentToday">142</span>
+                            <span class="stat-label">Present Today</span>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>91% attendance</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value" id="lateArrivals">8</span>
+                            <span class="stat-label">Late Arrivals</span>
+                        </div>
+                        <div class="stat-trend trend-down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>-3 from yesterday</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #ef4444, #f87171);">
+                            <i class="fas fa-user-xmark"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value" id="absentToday">14</span>
+                            <span class="stat-label">Absent Today</span>
+                        </div>
+                        <div class="stat-trend trend-neutral">
+                            <i class="fas fa-minus"></i>
+                            <span>Same as yesterday</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>Weekly Attendance Overview</h3>
+                            <div class="card-actions">
+                                <select class="chart-filter">
+                                    <option>This Week</option>
+                                    <option>Last Week</option>
+                                    <option>This Month</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="attendanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>Attendance Distribution</h3>
+                        </div>
+                        <div class="chart-container doughnut-container">
+                            <canvas id="distributionChart"></canvas>
+                            <div class="chart-center-text">
+                                <span class="percentage">91%</span>
+                                <span class="label">Attendance Rate</span>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #10b981;"></span>
+                                <span>Present (142)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #ef4444;"></span>
+                                <span>Absent (14)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tables Row -->
+                <div class="tables-row">
+                    <!-- Recent Check-ins -->
+                    <div class="table-card">
+                        <div class="card-header">
+                            <h3>Recent Check-ins</h3>
+                            <a href="attendance.html" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Check-in</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentCheckins">
+                                    <tr>
+                                        <td>
+                                            <div class="employee-cell">
+                                                <img src="https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff" alt="">
+                                                <div>
+                                                    <span class="name">John Doe</span>
+                                                    <span class="dept">Engineering</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>09:02 AM</td>
+                                        <td><span class="status-badge on-time">On Time</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="employee-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Sarah+Wilson&background=10b981&color=fff" alt="">
+                                                <div>
+                                                    <span class="name">Sarah Wilson</span>
+                                                    <span class="dept">Marketing</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>08:45 AM</td>
+                                        <td><span class="status-badge early">Early</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="employee-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Mike+Brown&background=f59e0b&color=fff" alt="">
+                                                <div>
+                                                    <span class="name">Mike Brown</span>
+                                                    <span class="dept">Sales</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>09:32 AM</td>
+                                        <td><span class="status-badge late">Late</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="employee-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Emily+Chen&background=8b5cf6&color=fff" alt="">
+                                                <div>
+                                                    <span class="name">Emily Chen</span>
+                                                    <span class="dept">HR</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>08:58 AM</td>
+                                        <td><span class="status-badge on-time">On Time</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Absentees Today -->
+                    <div class="table-card absentees-card">
+                        <div class="card-header">
+                            <h3>Absent Today</h3>
+                            <span class="count-badge">14</span>
+                        </div>
+                        <div class="absentees-list" id="absenteesList">
+                            <div class="absentee-item">
+                                <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=ef4444&color=fff" alt="">
+                                <div class="absentee-info">
+                                    <span class="name">Alex Johnson</span>
+                                    <span class="dept">Engineering</span>
+                                </div>
+                                <span class="absence-type sick">Sick Leave</span>
+                            </div>
+                            <div class="absentee-item">
+                                <img src="https://ui-avatars.com/api/?name=Lisa+Park&background=ef4444&color=fff" alt="">
+                                <div class="absentee-info">
+                                    <span class="name">Lisa Park</span>
+                                    <span class="dept">Finance</span>
+                                </div>
+                                <span class="absence-type vacation">Vacation</span>
+                            </div>
+                            <div class="absentee-item">
+                                <img src="https://ui-avatars.com/api/?name=Tom+Miller&background=ef4444&color=fff" alt="">
+                                <div class="absentee-info">
+                                    <span class="name">Tom Miller</span>
+                                    <span class="dept">Operations</span>
+                                </div>
+                                <span class="absence-type unknown">Unexcused</span>
+                            </div>
+                            <div class="absentee-item">
+                                <img src="https://ui-avatars.com/api/?name=Anna+Lee&background=ef4444&color=fff" alt="">
+                                <div class="absentee-info">
+                                    <span class="name">Anna Lee</span>
+                                    <span class="dept">Design</span>
+                                </div>
+                                <span class="absence-type personal">Personal</span>
+                            </div>
+                        </div>
+                        <a href="attendance.html?filter=absent" class="view-all-btn">
+                            View All Absentees <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Live Activity Feed -->
+                <div class="activity-section">
+                    <div class="activity-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bolt"></i> Live Activity Feed</h3>
+                            <div class="live-indicator">
+                                <span class="pulse"></span>
+                                Live
+                            </div>
+                        </div>
+                        <div class="activity-feed" id="activityFeed">
+                            <div class="activity-item checkin">
+                                <div class="activity-icon">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>John Doe</strong> checked in</p>
+                                    <span class="time">Just now</span>
+                                </div>
+                            </div>
+                            <div class="activity-item checkout">
+                                <div class="activity-icon">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Mary Jane</strong> checked out</p>
+                                    <span class="time">2 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item new-employee">
+                                <div class="activity-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p>New employee <strong>Sam Wilson</strong> was registered</p>
+                                    <span class="time">15 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item late">
+                                <div class="activity-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Mike Brown</strong> checked in late</p>
+                                    <span class="time">32 minutes ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
